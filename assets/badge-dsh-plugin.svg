@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="22" viewBox="0 0 115 22" role="img" aria-labelledby="title">
+  <title id="title">DSH Plugin | Web</title>
+  <rect width="115" height="22" rx="4" fill="#303b4e"/>
+  <path d="M75 0h36a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H75z" fill="#275ba3"/>
+  <g fill="#fff" font-family="Verdana, Geneva, sans-serif" font-size="11">
+    <text x="8" y="15" textLength="59" lengthAdjust="spacingAndGlyphs">DSH Plugin</text>
+    <text x="83" y="15" textLength="24" lengthAdjust="spacingAndGlyphs">Web</text>
+  </g>
+</svg>

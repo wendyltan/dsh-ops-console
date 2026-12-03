@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs'
 
 const source = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
 const ready = { ok: true, tailscaleRunning: true, serveActive: true, dnsName: 'h.example.ts.net', exposure: { state: 'not-detected' }, invitation: { url: 'https://h.example.ts.net/', qrSvg: '<svg></svg>' } }
-function render({ access = ready, trust = { ok: true, tailnetTrusted: true, pendingRestart: false }, local = true, error = null, loading = false } = {}) {
+function render({ access = ready, trust = { ok: true, tailnetTrusted: true, pendingRestart: false }, local = true, error = null, loading = false, onMessage = () => {}, document } = {}) {
   let index = 0, plugin, root
   const states = [{ data: access, loading, error }, { data: trust, loading, error: null }, { data: { local, contractVersion: 3 }, loading: false, error: null }]
-  const React = { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }), useState: (initial) => [index < 3 ? states[index++] : (index++, initial), () => {}], useEffect: () => {}, useCallback: (fn) => fn }
-  new Function('window', source)({ __ModuleLoader__: { load: ({ factory }) => { plugin = factory(() => React) } } })
+  const React = { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }), useState: (initial) => [index < 3 ? states[index++] : (index++, initial), index === 4 ? onMessage : () => {}], useEffect: () => {}, useCallback: (fn) => fn }
+  new Function('window', 'navigator', 'document', source)({ __ModuleLoader__: { load: ({ factory }) => { plugin = factory(() => React) } } }, {}, document)
   plugin.apply({ slots: { inject: (_, fn) => fn(), register: (_, fn) => { root = fn() } } })
   const nodes = [], texts = []
   function walk(node) {
@@ -34,4 +34,23 @@ assert.equal(render({ access: { ...ready, exposure: { state: 'unknown' } } }).im
 assert.doesNotMatch(render({ local: false }).text, /关闭远程访问|设置远程访问|更多访问设置/)
 assert.equal(render({ error: 'network error' }).images.length, 0)
 assert.equal(render({ access: null, trust: null, loading: true }).images.length, 0)
+for (const [copy, expected] of [
+  [() => true, { ok: true, message: '登录地址已复制。' }],
+  [() => false, { ok: false, error: '无法复制，请长按上方地址复制。' }],
+  [() => { throw new Error('clipboard unavailable') }, { ok: false, error: '无法复制，请长按上方地址复制。' }],
+]) {
+  let message
+  let attached
+  const textarea = { select() {}, remove() { attached = null } }
+  const document = {
+    createElement: () => textarea,
+    body: { appendChild: (node) => { attached = node } },
+    execCommand: copy,
+  }
+  const { buttons } = render({ document, onMessage: (value) => { message = value } })
+  await buttons.find((button) => button.props.children.flat(Infinity).includes('复制地址')).props.onClick()
+  assert.deepEqual(message, expected)
+  assert.equal(attached, null)
+}
+
 console.log('Client states: ready, partial retry, restart pending, public warning, unknown, remote permissions and loading passed')

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="97" height="22" viewBox="0 0 97 22" role="img" aria-labelledby="title">
+  <title id="title">Node.js | 18+</title>
+  <rect width="97" height="22" rx="4" fill="#303b4e"/>
+  <path d="M58 0h35a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H58z" fill="#366447"/>
+  <g fill="#fff" font-family="Verdana, Geneva, sans-serif" font-size="11">
+    <text x="8" y="15" textLength="42" lengthAdjust="spacingAndGlyphs">Node.js</text>
+    <text x="66" y="15" textLength="23" lengthAdjust="spacingAndGlyphs">18+</text>
+  </g>
+</svg>

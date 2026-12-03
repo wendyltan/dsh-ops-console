@@ -4,7 +4,14 @@
 
 **Mac 留在桌边，换到手机上继续用 Harness。**
 
-DeepSeek Harness 可选远程访问插件 · Tailscale Serve · 本地二维码 · Node.js 18+
+DeepSeek Harness 的远程访问插件，入口在「设置 → 远程访问」。
+
+<p>
+  <img src="assets/badge-dsh-plugin.svg" alt="DSH Plugin | Web" height="22">
+  <img src="assets/badge-tailscale.svg" alt="Transport | Tailscale Serve" height="22">
+  <img src="assets/badge-node.svg" alt="Node.js | 18+" height="22">
+  <img src="assets/badge-license.svg" alt="License | MIT" height="22">
+</p>
 
 <p>
   <a href="https://www.npmjs.com/package/dsh-ops-console">npm</a> ·
@@ -19,26 +26,10 @@ DeepSeek Harness 可选远程访问插件 · Tailscale Serve · 本地二维码 
 
 ---
 
-`dsh-ops-console` 是 DeepSeek Harness 的可选 Web 插件，入口在 **「设置 → 远程访问」**。它将 Tailscale 入口配置、连接状态检查与本地生成的登录二维码整合在一起，让你无需手动拼接命令或配置域名即可在手机或另一台电脑上继续使用 Harness。
+在 Mac 上准备 Tailscale Serve 入口并确认连接状态，再用本机生成的登录二维码从手机或另一台电脑打开 Harness。
 
 > [!IMPORTANT]
 > 它不会把 Harness 默认公开到互联网。正常使用方式是：Mac 和手机都连接到获准访问的 Tailscale 网络（tailnet），再通过二维码或 HTTPS 地址打开 Harness。所有开启与关闭入口的管理操作**仅限 Mac 本机**执行。
-
-## 访问链路
-
-```mermaid
-flowchart LR
-    Phone["手机 / 远程设备<br/>已登录获准 Tailscale 账号"]
-    ACL["Tailnet ACL<br/>由 Tailscale 控制设备与用户权限"]
-    Serve["Mac 本机 Tailscale Serve<br/>自动使用当前 *.ts.net 地址"]
-    Plugin["dsh-ops-console<br/>本地生成带令牌二维码 · 状态检查"]
-    DSH["DeepSeek Harness<br/>仅本机重启加载新设置"]
-
-    Phone <-->|"HTTPS (Tailnet)"| ACL
-    ACL <--> Serve
-    Serve <--> Plugin
-    Plugin <-->|"读取状态 / 原子写入设置"| DSH
-```
 
 ## 它解决什么问题
 
@@ -85,6 +76,22 @@ dsh plugin --profile web add /path/to/dsh-ops-console
 
 > [!WARNING]
 > **扫码会建立 Harness 浏览器会话，但不会改变 Tailscale 权限。** 二维码中的登录令牌属于 bearer 凭据，请勿将本机扫码页面截图外传；令牌仅下发给 Mac 本机页面，并随 `dsh` Web 重启轮换。
+
+## 访问链路
+
+```mermaid
+flowchart LR
+    Phone["手机 / 远程设备<br/>已登录获准 Tailscale 账号"]
+    ACL["Tailnet ACL<br/>由 Tailscale 控制设备与用户权限"]
+    Serve["Mac 本机 Tailscale Serve<br/>自动使用当前 *.ts.net 地址"]
+    Plugin["dsh-ops-console<br/>本地生成带令牌二维码 · 状态检查"]
+    DSH["DeepSeek Harness<br/>仅本机重启加载新设置"]
+
+    Phone <-->|"HTTPS (Tailnet)"| ACL
+    ACL <--> Serve
+    Serve <--> Plugin
+    Plugin <-->|"读取状态 / 原子写入设置"| DSH
+```
 
 ## 谁能做什么
 

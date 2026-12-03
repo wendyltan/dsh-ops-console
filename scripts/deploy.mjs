@@ -33,6 +33,9 @@ if (verified.status !== 0) {
   process.exit(1)
 }
 
+const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, 'utf8')) : []
+if (!Array.isArray(history)) throw new Error('Deployment history must be a JSON array.')
+
 const originalPackage = readFileSync(packageFile, 'utf8')
 const originalLock = existsSync(lockFile) ? readFileSync(lockFile, 'utf8') : null
 let originalLink = null
@@ -123,7 +126,6 @@ function makeReadOnly(path) {
   else if (stat.isFile()) chmodSync(path, 0o444)
 }
 makeReadOnly(CURRENT)
-const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, 'utf8')) : []
 history.push({ at: new Date().toISOString(), action: 'deploy', source: ROOT, current: CURRENT, backup })
 writeFileSync(HISTORY, JSON.stringify(history.slice(-100), null, 2) + '\n')
 const backups = readdirSync(BACKUPS).filter((name) => /^\d{4}-\d{2}-\d{2}T/.test(name)).sort()

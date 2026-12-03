@@ -422,7 +422,7 @@ if (args[0] === 'status' && args[1] === '--json') {
 }
 
 console.log('dsh-ops-console verify — ' + new Date().toISOString())
-for (const script of ['test-exposure.mjs', 'test-client.mjs']) {
+for (const script of ['test-exposure.mjs', 'test-client.mjs', 'test-rollback.mjs']) {
   const result = spawnSync(process.execPath, [join(ROOT, 'scripts', script)], { stdio: 'inherit' })
   if (result.status !== 0) bad(script + ' failed')
 }
