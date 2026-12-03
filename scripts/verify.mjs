@@ -40,7 +40,7 @@ function resolveDshBin() {
 
 function gate1() {
   console.log('gate 1 — syntax and manifest')
-  for (const file of ['lib/index.js', 'lib/client.js', 'scripts/deploy.mjs', 'scripts/rollback.mjs']) {
+  for (const file of ['lib/index.js', 'lib/client.js', 'lib/exposure.js', 'scripts/deploy.mjs', 'scripts/rollback.mjs']) {
     const result = spawnSync(process.execPath, ['--check', join(ROOT, file)], { encoding: 'utf8' })
     if (result.status === 0) ok(file + ' parses')
     else bad(file + ' syntax error: ' + result.stderr.slice(0, 500))
