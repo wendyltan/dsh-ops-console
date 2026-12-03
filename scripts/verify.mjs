@@ -40,7 +40,7 @@ function resolveDshBin() {
 
 function gate1() {
   console.log('gate 1 — syntax and manifest')
-  for (const file of ['lib/index.js', 'lib/client.js', 'scripts/deploy.mjs', 'scripts/rollback.mjs']) {
+  for (const file of ['lib/index.js', 'lib/client.js', 'lib/exposure.js', 'scripts/deploy.mjs', 'scripts/rollback.mjs']) {
     const result = spawnSync(process.execPath, ['--check', join(ROOT, file)], { encoding: 'utf8' })
     if (result.status === 0) ok(file + ' parses')
     else bad(file + ' syntax error: ' + result.stderr.slice(0, 500))
@@ -422,7 +422,7 @@ if (args[0] === 'status' && args[1] === '--json') {
 }
 
 console.log('dsh-ops-console verify — ' + new Date().toISOString())
-for (const script of ['test-exposure.mjs', 'test-client.mjs']) {
+for (const script of ['test-exposure.mjs', 'test-client.mjs', 'test-rollback.mjs']) {
   const result = spawnSync(process.execPath, [join(ROOT, 'scripts', script)], { stdio: 'inherit' })
   if (result.status !== 0) bad(script + ' failed')
 }

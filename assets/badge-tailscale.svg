@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="169" height="22" viewBox="0 0 169 22" role="img" aria-labelledby="title">
+  <title id="title">Transport | Tailscale Serve</title>
+  <rect width="169" height="22" rx="4" fill="#303b4e"/>
+  <path d="M70 0h95a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H70z" fill="#19625f"/>
+  <g fill="#fff" font-family="Verdana, Geneva, sans-serif" font-size="11">
+    <text x="8" y="15" textLength="54" lengthAdjust="spacingAndGlyphs">Transport</text>
+    <text x="78" y="15" textLength="83" lengthAdjust="spacingAndGlyphs">Tailscale Serve</text>
+  </g>
+</svg>
